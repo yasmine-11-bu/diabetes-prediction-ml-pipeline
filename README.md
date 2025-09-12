@@ -66,6 +66,53 @@ All models were compared using a performance table and bar chart visualization.
 
 ---
 
+🩺 Diabetes Prediction Project
+✅ Steps Done
+
+Trained multiple models (SVM, Random Forest, ...).
+
+Selected the best model based on Accuracy.
+
+Saved the best model and the Scaler (best_model.pkl, scaler.pkl).
+
+Built a Flask API to receive new patient data and return predictions.
+
+Deployed the API using ngrok inside Google Colab.
+
+Tested the API with the requests library → results were correct.
+
+⚙️ How to Use the API
+1. Run the Server (Flask + ngrok)
+
+After running the code, a public URL will appear, for example:
+
+ * Public URL = https://xxxx-xx-xx-xx.ngrok-free.app
+
+
+This is the API endpoint you will use to send requests.
+
+2. Send a Request to the API
+
+You can test the API using Python’s requests library:
+
+import requests
+
+# Replace this with your ngrok public URL
+url = "https://xxxx-xx-xx-xx.ngrok-free.app/predict"
+
+# Example patient data (same feature order as training)
+payload = {"data": [2, 120, 70, 20, 79, 25.5, 0.3, 35]}
+
+# Send POST request
+resp = requests.post(url, json=payload)
+
+# Print the result
+print(resp.json())
+
+
+Example output:
+
+{"prediction": "Non-Diabetic", "raw": 0}
 ## ✅ Conclusion
 This project demonstrates the **complete ML pipeline** from raw data to a deployable predictive system.  
 Such tools can assist in early detection of diabetes, supporting timely medical intervention. 🚀  
